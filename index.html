@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Treasured Health — Single File Website (with About Us) -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Treasured Health Boutique & Apothecary</title>
+  <meta name="description" content="Natural remedies, local vendors, therapeutic massage, and a welcoming community space in Chesterfield, MO." />
+
+  <style>
+    /* Theme tokens (light) */
+    :root{ --brand-50:#f1fbf6; --brand-100:#dbf6e6; --brand-200:#b7eccd; --brand-300:#86dfaf; --brand-400:#4fcd8b; --brand-500:#26b86e; --brand-600:#1a965a; --brand-700:#16764a; --brand-800:#145e3d; --brand-900:#124e34; --text:#0f172a; --muted:#475569; --border:#e5e7eb; --bg:#ffffff; --card:#ffffff; --bright:#1a965a; --dark:#fff}
+    /* Dark tokens */
+    [data-theme="dark"]{ --text:#ebdbb2; --muted:#a89984; --border:#ebdbb2; --bg:#282828; --card:#504945; --brand-50:#bdae93; --brand-100:#928374; --brand-200:#665c54; --brand-300:#504945; --bright:#ebdbb2; --dark:#504950}
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--text);background:var(--bg)}
+    a{color:inherit}
+    .container{max-width:1100px;margin-inline:auto;padding:0 1rem}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:color-mix(in oklab, var(--bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{font-weight:600;font-size:1.05rem}
+    nav a{padding:.5rem .9rem;border-radius:.75rem;text-decoration:none}
+    nav a.active, nav a:hover{background:var(--brand-100)}
+    .toggle{background:none;border:1px solid var(--border);padding:.4rem .8rem;border-radius:.6rem;cursor:pointer;color:var(--text)}
+
+    /* Hero */
+    .hero{padding:4rem 0 3rem}
+    .hero h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:0}
+    .hero p{max-width:60ch;color:var(--muted);font-size:1.05rem}
+    .btn{display:inline-block;padding:.9rem 1.2rem;border-radius:1rem;text-decoration:none}
+    .btn.primary{background:var(--bright);color:var(--dark)}
+    .btn.primary:hover{background:var(--bright)}
+    .btn.ghost{border:1px solid var(--border)}
+    .grid{display:grid;gap:1rem}
+    @media(min-width:768px){.hero .grid{grid-template-columns:1.1fr .9fr}}
+    .art{aspect-ratio:4/3;border-radius:1.5rem;background:linear-gradient(135deg,var(--brand-100),var(--brand-200))}
+
+    /* Sections / cards */
+    section{padding:3rem 0}
+    h2{font-size:1.7rem;margin:0 0 .75rem}
+    p.lead{color:var(--muted);max-width:65ch}
+    .card{border:1px solid var(--border);border-radius:1rem;padding:1rem;background:var(--card)}
+    .cards{display:grid;gap:1rem}
+    @media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:992px){.cards{grid-template-columns:repeat(3,1fr)}}
+    .thumb{aspect-ratio:16/9;border-radius:.9rem;background:linear-gradient(135deg,var(--brand-50),var(--brand-100));margin-bottom:.6rem}
+
+    /* Menu */
+    .menu{width:100%;border-collapse:collapse;margin-top:.5rem}
+    .menu th,.menu td{padding:.6rem;border-bottom:1px solid var(--border);text-align:left}
+    .menu thead th{font-weight:600}
+    .small{font-size:.92rem}
+    .note{font-size:.9rem;color:var(--muted)}
+
+    /* Contact */
+    .email-pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);padding:.6rem .9rem;border-radius:999px;background:var(--card)}
+    .email-pill svg{width:18px;height:18px}
+
+    footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem;color:var(--muted)}
+    .row{display:flex;gap:.6rem;flex-wrap:wrap}
+    .spacer{height:1rem}
+  </style>
+
+  <script>
+    // Persist and toggle theme
+    (()=>{const saved=localStorage.getItem('theme');if(saved)document.documentElement.setAttribute('data-theme',saved);window.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('themeToggle');if(!b)return;b.addEventListener('click',()=>{const cur=document.documentElement.getAttribute('data-theme');const next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('theme',next);b.setAttribute('aria-pressed',String(next==='dark'))})})})();
+    // Active link highlight
+    document.addEventListener('DOMContentLoaded',()=>{const links=[...document.querySelectorAll('nav a[href^="#"]')];const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const onScroll=()=>{let i=secs.findIndex(s=>s.getBoundingClientRect().top>80)-1;if(i<0)i=secs.length-1;links.forEach(a=>a.classList.remove('active'));if(links[i])links[i].classList.add('active')};document.addEventListener('scroll',onScroll,{passive:true});onScroll()});
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">Treasured Health</div>
+      <nav class="row" aria-label="Primary">
+        <a href="#home">Home</a>  
+        <a href="#products">Products</a>
+        <a href="#vendors">Vendors</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+      </nav>
+      <button id="themeToggle" class="toggle" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container grid">
+      <div>
+        <h1>Natural remedies & relaxing massage.</h1>
+        <p class="spacer"></p>
+        <p>A local boutique for wellness goods from trusted makers — plus our own in‑house apothecary in Chesterfield, MO.</p>
+        <p class="spacer"></p>
+        <div class="row">
+          <a class="btn primary" href="#services">See massage menu</a>
+          <a class="btn ghost" href="#about">Learn more</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <!-- Products -->
+  <section id="products">
+    <div class="container">
+      <h2>Products</h2>
+      <p class="lead">Curated remedies and wellness goods. Selection varies — visit us to explore what’s in stock.</p>
+      <div class="cards" role="list">
+        <article class="card" role="listitem"><div class="thumb"></div><h3>example</h3><p>example description.</p></article>
+        <article class="card" role="listitem"><div class="thumb"></div><h3>example</h3><p>example description.</p></article>
+        <article class="card" role="listitem"><div class="thumb"></div><h3>example</h3><p>example description.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vendors -->
+  <section id="vendors">
+    <div class="container">
+      <h2>Local Vendors</h2>
+      <p class="lead">We proudly stock goods from talented makers across the St. Louis region alongside our in‑house apothecary items.</p>
+      <div class="cards" role="list" style="margin-bottom:1rem">
+        <article class="card" role="listitem"><div class="thumb"></div><h3>example</h3><p>example description.</p></article>
+        <article class="card" role="listitem"><div class="thumb"></div><h3>example</h3><p>example description.</p></article>
+        <article class="card" role="listitem"><div class="thumb"></div><h3>example</h3><p>example description.</p></article>
+      </div>
+      <div class="card" style="background:var(--brand-300)">
+        <h3>Vendor Space Available!</h3>
+        <ul class="small">
+          <li>Seeking local makers whose products align with our health & wellness vision.</li>
+          <li>Shelf space rentable in <strong>3‑month increments</strong>, with renewal after each term.</li>
+          <li>Single shelves: <strong>$15–$30 per month</strong>.</li>
+          <li><strong>No percentage of sales</strong> taken.</li>
+          <li>Store opening: <strong>Sat, Aug 30</strong>.</li>
+        </ul>
+        <p>Interested? Email us with your product list, price points, and links/photos.</p>
+        <p class="email-pill">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 7.5v9a2.25 2.25 0 01-2.25 2.25h-15A2.25 2.25 0 012.25 16.5v-9A2.25 2.25 0 014.5 5.25h15A2.25 2.25 0 0121.75 7.5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7l8.4 5.6a2 2 0 002.2 0L22 7"/></svg>
+          <a href="mailto:hello@treasuredhealth.example?subject=Vendor%20Inquiry">hello@treasuredhealth.example</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Services / Massage Menu -->
+  <section id="services">
+    <div class="container">
+      <h2>Massage & Services</h2>
+      <p class="lead">Therapeutic massage and complementary wellness services. To book, email us or call during business hours.</p>
+
+      <h3>Massage Menu</h3>
+      <table class="menu small" aria-describedby="menu-note">
+        <thead>
+          <tr>
+            <th scope="col">Service</th>
+            <th scope="col">Duration</th>
+            <th scope="col">Price</th>
+            <th scope="col">Couples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Therapeutic Massage</td>
+            <td>60 min</td>
+            <td>$75</td>
+            <td>$145</td>
+          </tr>
+          <tr>
+            <td>Therapeutic Massage</td>
+            <td>90 min</td>
+            <td>$100</td>
+            <td>$195</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4 style="margin-top:1rem">Add‑Ons</h4>
+      <ul class="small">
+        <li>Hot Stone — <strong>$15</strong></li>
+        <li>Cupping — <strong>$10</strong></li>
+        <li>TMJ Intraoral — <strong>30 min · $45</strong></li>
+      </ul>
+
+      <p id="menu-note" class="note">Cash discount: <strong>$5 off</strong> (excludes chair massage). Chair massage: <strong>$1/min</strong>, 10‑minute minimum.</p>
+    </div>
+  </section>
+
+
+  <!-- About Us (from your note) -->
+  <section id="about" class="hero">
+    <div class="container grid">
+      <div>
+        <h2>About Us</h2>
+        <p class="lead">We are a small, family, woman‑owned business focused on optimizing health through natural resources.</p>
+        <p>We work to assist the body’s natural healing and functioning process with organic herbs and tinctures, stretching and massage, and a calm, welcoming environment for the community to enjoy.</p>
+      </div>
+      <div class="art" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Treasured Health. All rights reserved.</p>
+      <p>Visit us at: <strong>14282 Ladue Rd, Chesterfield, MO 63017</strong></p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>
